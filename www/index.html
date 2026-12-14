@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Order Ready | جاهزية الطلبات</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#29384d;--text:#f5f7fb;--muted:#9eacc0;--green:#27c28a;--blue:#6aa8ff;--amber:#f5b942;--red:#ff6b75}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1e3655 0,#0b1220 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:20px 16px 36px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#2ad19b,#168b78);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 24px #0ab88633}
+h1{font-size:21px;margin:0;letter-spacing:-.4px}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.lang{background:#1a2940;border:1px solid var(--line);color:white;border-radius:12px;padding:9px 12px}
+.hero{background:linear-gradient(120deg,#18334b,#14273a 60%,#173b3a);border:1px solid #2b4a5c;border-radius:22px;padding:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero small{color:#a9c6d7}.hero h2{font-size:18px;margin:5px 0}.hero p{font-size:12px;color:#afc3d2;margin:0}
+.live{display:flex;align-items:center;gap:7px;font-size:11px;color:#a7f2d4;white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #27c28a22}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}.section-head h3{font-size:15px;margin:0}.muted{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{position:relative;text-align:inherit;border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,#17263a,#111b2b);padding:14px;color:var(--text);min-height:158px;transition:.15s;overflow:hidden}
+.product:active{transform:scale(.98)}.product .emoji{font-size:42px;line-height:1.2;margin:4px 0 9px}.product .name{font-size:15px;font-weight:750}.product .desc{font-size:11px;color:var(--muted);margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:10px;margin-top:12px;padding:6px 9px;border-radius:20px;background:#ffffff0b;color:var(--muted)}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.status.wait{color:var(--amber);background:#f5b94214}.status.play{color:var(--blue);background:#6aa8ff14}.status.done{color:var(--green);background:#27c28a14}
+.queue{border:1px solid var(--line);background:#111b2b;border-radius:20px;padding:14px;margin-top:18px}
+.queue-head{display:flex;align-items:center;justify-content:space-between}.queue-head h3{font-size:15px;margin:0}.count{background:#263a52;color:#cfe3ff;border-radius:20px;padding:4px 9px;font-size:11px}
+.queue-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}.queue-item{display:flex;align-items:center;gap:10px;background:#19263a;border-radius:13px;padding:10px}.queue-item .qemoji{font-size:22px}.queue-item .qname{flex:1;font-size:13px;font-weight:650}.queue-item small{color:var(--muted);font-size:10px}.empty{text-align:center;color:var(--muted);font-size:12px;padding:17px 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.action{border:1px solid var(--line);background:#18263a;color:#e9f0fa;border-radius:12px;padding:10px 13px;font-size:12px}.action.primary{background:linear-gradient(120deg,#20b987,#138b78);border:0;color:#041a16;font-weight:800}.action:disabled{opacity:.4;cursor:default}
+.footer{margin-top:18px;text-align:center;color:#6f8098;font-size:10px}
+.overlay{position:fixed;inset:0;background:#020712c9;display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:5}.overlay.show{display:flex}.sheet{width:min(100%,560px);max-height:88vh;overflow:auto;background:#142136;border:1px solid #30415a;border-radius:24px;padding:18px;box-shadow:0 20px 70px #0009}.sheet h3{margin:0 0 14px;font-size:18px}.field{margin:12px 0}.field label{display:block;color:#b6c4d6;font-size:11px;margin-bottom:6px}.field input,.field select{width:100%;background:#0e1929;border:1px solid #34445b;color:white;border-radius:11px;padding:11px;outline:none}.sheet-actions{display:flex;gap:8px;margin-top:16px}.sheet-actions button{flex:1}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eaf7f2;color:#12352b;border-radius:12px;padding:11px 16px;font-size:12px;box-shadow:0 8px 30px #0006;display:none;z-index:9}
+@media(min-width:650px){.app{padding-top:30px}.product{min-height:175px}.grid{gap:16px}.product .emoji{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand"><div class="logo">✓</div><div><h1 id="title">جاهزية الطلبات</h1><div class="sub" id="subtitle">نظام إعلان جاهزية الطلبات</div></div></div>
+  <select class="lang" id="lang"><option value="ar">العربية</option><option value="tr">Türkçe</option></select>
+ </header>
+ <section class="hero">
+  <div><small id="eyebrow">لوحة التشغيل</small><h2 id="welcome">كل طلب جاهز… يصل صوته فوراً</h2><p id="hint">اضغط على المنتج لإضافته إلى قائمة الإعلان</p></div>
+  <div class="live"><span class="dot"></span><span id="online">النظام جاهز</span></div>
+ </section>
+ <div class="section-head"><h3 id="productsTitle">أنواع الطلبات</h3><span class="muted" id="tapHint">اضغط للإعلان</span></div>
+ <main class="grid" id="products"></main>
+ <section class="queue">
+  <div class="queue-head"><h3 id="queueTitle">قائمة الإعلانات</h3><span class="count" id="queueCount">0</span></div>
+  <div class="queue-list" id="queueList"><div class="empty" id="empty">لا توجد طلبات في الانتظار</div></div>
+ </section>
+ <div class="toolbar">
+  <button class="action primary" id="settingsBtn">⚙ الإعدادات</button>
+  <button class="action" id="addBtn">＋ إضافة منتج</button>
+  <button class="action" id="micBtn">🎙 تسجيل إعلان</button>
+ </div>
+ <div class="footer" id="footer">نسخة عرض أولية • Order Ready</div>
+</div>
+
+<div class="overlay" id="overlay">
+ <div class="sheet">
+  <h3 id="sheetTitle">إعدادات العرض</h3>
+  <div class="field"><label id="repeatLabel">عدد مرات تكرار الإعلان</label><select id="repeat"><option>1</option><option>2</option><option>3</option></select></div>
+  <div class="field"><label id="voiceLabel">طريقة الإعلان</label><select id="voiceMode"><option value="tts">صوت آلي من الجهاز</option><option value="record">تسجيل محفوظ (قريباً)</option></select></div>
+  <div class="sheet-actions"><button class="action" id="closeSheet">إغلاق</button><button class="action primary" id="saveSettings">حفظ الإعدادات</button></div>
+ </div>
+</div>
+
+<div class="overlay" id="addOverlay">
+ <div class="sheet">
+  <h3 id="addTitle">إضافة نوع طلب</h3>
+  <div class="field"><label id="nameLabel">اسم المنتج بالعربية</label><input id="productName" placeholder="مثلاً: شاورما"></div>
+  <div class="field"><label id="nameTrLabel">اسم المنتج بالتركية</label><input id="productNameTr" placeholder="Örn: Döner"></div>
+  <div class="field"><label id="emojiLabel">رمز المنتج</label><input id="productEmoji" value="🍽️"></div>
+  <div class="sheet-actions"><button class="action" id="cancelAdd">إلغاء</button><button class="action primary" id="saveProduct">إضافة</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const words={
+ar:{title:"جاهزية الطلبات",subtitle:"نظام إعلان جاهزية الطلبات",eyebrow:"لوحة التشغيل",welcome:"كل طلب جاهز… يصل صوته فوراً",hint:"اضغط على المنتج لإضافته إلى قائمة الإعلان",online:"النظام جاهز",productsTitle:"أنواع الطلبات",tapHint:"اضغط للإعلان",queueTitle:"قائمة الإعلانات",empty:"لا توجد طلبات في الانتظار",settings:"⚙ الإعدادات",add:"＋ إضافة منتج",mic:"🎙 تسجيل إعلان",footer:"نسخة عرض أولية • Order Ready",wait:"بانتظار الإعلان",play:"جارٍ الإعلان",done:"تم الإعلان",repeatLabel:"عدد مرات تكرار الإعلان",voiceLabel:"طريقة الإعلان",tts:"صوت آلي من الجهاز",record:"تسجيل صوتي محفوظ",close:"إغلاق",save:"حفظ الإعدادات",addTitle:"إضافة نوع طلب",nameLabel:"اسم المنتج بالعربية",nameTrLabel:"اسم المنتج بالتركية",emojiLabel:"رمز المنتج",cancel:"إلغاء",addNow:"إضافة",toast:"تمت إضافة المنتج",speech:"الطلب جاهز",recordToast:"التسجيل الصوتي سيكون ضمن المرحلة التالية من النموذج الأولي."},
+tr:{title:"Sipariş Hazır",subtitle:"Sipariş hazır duyuru sistemi",eyebrow:"Kontrol paneli",welcome:"Hazır sipariş… anında duyurulur",hint:"Duyuru kuyruğuna eklemek için ürüne dokunun",online:"Sistem hazır",productsTitle:"Sipariş türleri",tapHint:"Duyuru için dokunun",queueTitle:"Duyuru kuyruğu",empty:"Bekleyen sipariş yok",settings:"⚙ Ayarlar",add:"＋ Ürün ekle",mic:"🎙 Ses kaydı",footer:"Ön izleme sürümü • Order Ready",wait:"Duyuru bekliyor",play:"Duyuruluyor",done:"Duyuruldu",repeatLabel:"Duyuru tekrar sayısı",voiceLabel:"Duyuru yöntemi",tts:"Cihazın metin okuma sesi",record:"Kaydedilmiş ses",close:"Kapat",save:"Ayarları kaydet",addTitle:"Sipariş türü ekle",nameLabel:"Arapça ürün adı",nameTrLabel:"Türkçe ürün adı",emojiLabel:"Ürün simgesi",cancel:"İptal",addNow:"Ekle",toast:"Ürün eklendi",speech:"Sipariş hazır",recordToast:"Ses kaydı özelliği sonraki prototip aşamasında eklenecek."}
+};
+let lang="ar",repeat=1,mode="tts",items=[
+{id:1,ar:"هامبرغر",tr:"Hamburger",emoji:"🍔",status:"idle"},
+{id:2,ar:"بيتزا",tr:"Pizza",emoji:"🍕",status:"idle"},
+{id:3,ar:"دجاج",tr:"Tavuk",emoji:"🍗",status:"idle"},
+{id:4,ar:"مشروبات",tr:"İçecek",emoji:"🥤",status:"idle"}
+],queue=[],lastTap={},busy=false,doneTimer=null;
+const $=id=>document.getElementById(id);
+function tr(k){return words[lang][k]||k}
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ ["title","subtitle","eyebrow","welcome","hint","online","productsTitle","tapHint","queueTitle","empty","footer"].forEach(k=>$(k).textContent=tr(k));
+ $("settingsBtn").textContent=tr("settings");$("addBtn").textContent=tr("add");$("micBtn").textContent=tr("mic");
+ $("repeatLabel").textContent=tr("repeatLabel");$("voiceLabel").textContent=tr("voiceLabel");
+ $("closeSheet").textContent=tr("close");$("saveSettings").textContent=tr("save");
+ $("addTitle").textContent=tr("addTitle");$("nameLabel").textContent=tr("nameLabel");$("nameTrLabel").textContent=tr("nameTrLabel");$("emojiLabel").textContent=tr("emojiLabel");
+ $("cancelAdd").textContent=tr("cancel");$("saveProduct").textContent=tr("addNow");
+ $("voiceMode").options[0].text=tr("tts");$("voiceMode").options[1].text=tr("record");
+ render();
+}
+function statusText(s){return s==="waiting"?tr("wait"):s==="playing"?tr("play"):s==="done"?tr("done"):""}
+function render(){
+ const grid=$("products");grid.innerHTML="";
+ items.forEach(p=>{
+  let card=document.createElement("button");card.className="product";
+  let status=p.status==="waiting"?"wait":p.status==="playing"?"play":p.status==="done"?"done":"";
+  card.innerHTML=`<div class="emoji">${p.emoji}</div><div class="name">${lang==="ar"?p.ar:p.tr||p.ar}</div><div class="desc">${lang==="ar"?(p.tr||""):p.ar}</div>${p.status!=="idle"?`<span class="status ${status}">${statusText(p.status)}</span>`:`<span class="status">${lang==="ar"?"جاهز للإعلان":"Duyuruya hazır"}</span>`}`;
+  card.addEventListener("click",()=>enqueue(p));grid.appendChild(card);
+ });
+ $("queueCount").textContent=queue.length;
+ const q=$("queueList");q.innerHTML="";
+ if(!queue.length){q.innerHTML=`<div class="empty">${tr("empty")}</div>`}
+ queue.forEach(p=>{let el=document.createElement("div");el.className="queue-item";el.innerHTML=`<span class="qemoji">${p.emoji}</span><span class="qname">${lang==="ar"?p.ar:p.tr||p.ar}</span><small>${tr("wait")}</small>`;q.appendChild(el)});
+}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200)}
+function enqueue(p){
+ const now=Date.now();if(lastTap[p.id]&&now-lastTap[p.id]<500)return;lastTap[p.id]=now;
+ p.status="waiting";queue.push(p);render();if(!busy)playNext();
+}
+function playNext(){
+ if(!queue.length){busy=false;render();return}
+ busy=true;const p=queue.shift();p.status="playing";render();
+ const utterance=()=>new Promise(resolve=>{
+  if(!("speechSynthesis" in window)){setTimeout(resolve,700);return}
+  let u=new SpeechSynthesisUtterance(lang==="ar"?`طلب ${p.ar} جاهز`: `${p.tr||p.ar} hazır`);
+  u.lang=lang==="ar"?"ar-SA":"tr-TR";u.rate=.92;u.onend=resolve;u.onerror=resolve;
+  speechSynthesis.speak(u);
+ });
+ (async()=>{for(let i=0;i<repeat;i++){await utterance();if(i<repeat-1)await new Promise(r=>setTimeout(r,350))}p.status="done";render();setTimeout(()=>{if(p.status==="done")p.status="idle";render()},3500);busy=false;playNext()})();
+}
+$("lang").addEventListener("change",e=>{lang=e.target.value;applyLang()});
+$("settingsBtn").onclick=()=>{$("repeat").value=repeat;$("voiceMode").value=mode;$("overlay").classList.add("show")};
+$("closeSheet").onclick=()=>$("overlay").classList.remove("show");
+$("saveSettings").onclick=()=>{repeat=+$("repeat").value;mode=$("voiceMode").value;$("overlay").classList.remove("show")};
+$("addBtn").onclick=()=>$("addOverlay").classList.add("show");
+$("cancelAdd").onclick=()=>$("addOverlay").classList.remove("show");
+$("saveProduct").onclick=()=>{let ar=$("productName").value.trim(),trName=$("productNameTr").value.trim();if(!ar&&!trName)return;items.push({id:Date.now(),ar:ar||trName,tr:trName||ar,emoji:$("productEmoji").value||"🍽️",status:"idle"});$("productName").value="";$("productNameTr").value="";$("addOverlay").classList.remove("show");render();toast(tr("toast"))};
+$("micBtn").onclick=()=>toast(tr("recordToast"));
+applyLang();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

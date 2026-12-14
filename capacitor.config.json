@@ -1,0 +1,6 @@
+{
+  "appId": "com.orderready.app",
+  "appName": "Order Ready",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
